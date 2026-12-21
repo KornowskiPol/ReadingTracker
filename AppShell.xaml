@@ -4,10 +4,14 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:ReadingTracker"
-    Title="ReadingTracker">
+    Title="ReadingTracker"
+    xmlns:views="clr-namespace:ReadingTracker.Views">
 
-    <ShellContent
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        <ShellContent Title="Library" Route="MainPage"
+                  ContentTemplate="{DataTemplate local:MainPage}" />
+        <ShellContent Title="Search" Route="SearchPage"
+                  ContentTemplate="{DataTemplate views:SearchPage}" />
+        <ShellContent Title="Want to Read" Route="WantToRead"
+                  ContentTemplate="{DataTemplate views:WantToRead}" />
 
 </Shell>
