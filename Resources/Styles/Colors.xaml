@@ -5,9 +5,9 @@
 
     <!-- Note: For Android please see also Platforms\Android\Resources\values\colors.xml -->
 
-    <Color x:Key="Primary">#512BD4</Color>
-    <Color x:Key="PrimaryDark">#ac99ea</Color>
-    <Color x:Key="PrimaryDarkText">#242424</Color>
+    <Color x:Key="Primary">#253D32</Color>
+    <Color x:Key="PrimaryDark">#A8C5AD</Color>
+    <Color x:Key="PrimaryDarkText">#141916</Color>
     <Color x:Key="Secondary">#DFD8F7</Color>
     <Color x:Key="SecondaryDarkText">#9880e5</Color>
     <Color x:Key="Tertiary">#2B0B98</Color>
@@ -41,4 +41,29 @@
     <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
     <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
     <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+
+
+
+    <!-- Light Theme -->
+    <Color x:Key="AppBackgroundLight">#F7F5F0</Color>
+    <Color x:Key="CardBackgroundLight">#FFFFFF</Color>
+    <Color x:Key="PrimaryLight">#253D32</Color>
+    <Color x:Key="TextPrimaryLight">#202420</Color>
+    <Color x:Key="TextSecondaryLight">#69736D</Color>
+    <Color x:Key="BorderLight">#E2E5DF</Color>
+
+    <!-- Dark Theme -->
+    <Color x:Key="AppBackgroundDark">#141916</Color>
+    <Color x:Key="CardBackgroundDark">#232C26</Color>
+    <Color x:Key="AppPrimaryDark">#A8C5AD</Color>
+    <Color x:Key="TextPrimaryDark">#F1F3EF</Color>
+    <Color x:Key="TextSecondaryDark">#AAB5AD</Color>
+    <Color x:Key="BorderDark">#39463D</Color>
+
+    <!-- Reading Status Colours -->
+    <Color x:Key="WantToReadColor">#D4A574</Color>
+    <Color x:Key="CurrentlyReadingColor">#6B91C7</Color>
+    <Color x:Key="CompletedColor">#5B9A6F</Color>
+    <Color x:Key="DeleteColor">#C94C4C</Color>
+    <Color x:Key="RatingColor">#E5B849</Color>
 </ResourceDictionary>

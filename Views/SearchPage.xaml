@@ -1,93 +1,170 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage x:Class="ReadingTracker.Views.SearchPage"
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding
+                Light={StaticResource AppBackgroundLight},
+                Dark={StaticResource AppBackgroundDark}}"
+             SizeChanged="PageSizeChanged">
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto"
-          Padding="30, 0" 
-RowSpacing="25">
+    <Grid
+        RowDefinitions="Auto,Auto,*,Auto"
+        Padding="16,12"
+        RowSpacing="12">
+        
+        <Label 
+            Grid.Row="0"
+            Text="Discover Books"
+            Style="{StaticResource AppHeadingStyle}"
+            HorizontalOptions="Center"/>
 
-        <!-- Header -->
-        <Label Grid.Row="0"
-           Text="Search Books"/>
+        <Grid
+            Grid.Row="1"
+            ColumnDefinitions="*,Auto, Auto"
+            ColumnSpacing="10"
+            MaximumWidthRequest="850"
+            HorizontalOptions="Fill">
 
-        <!-- Search controls -->
-        <Grid Grid.Row="1"
-          ColumnDefinitions="*,Auto">
-
-            <SearchBar x:Name="BookSearchBar"
-                   Grid.Column="0"/>
-
-            <Button Grid.Column="1"
+            <SearchBar
+                x:Name="BookSearchBar"
+                Placeholder="Search by title or author..."
+                FontSize="16"
+                HeightRequest="50"
+                Grid.Column="0"/>
+            
+            <Button
+                Grid.Column="1"
+                x:Name="SearchButton"
                 Text="Search"
-                Clicked="SearchingClicked"
-                x:Name="SearchButton"/>
-            <ActivityIndicator x:Name="LoadingIndicator"
-                   IsRunning="False"
-                   IsVisible="False"
-                   HeightRequest="30"/>
+                WidthRequest="100"
+                HeightRequest="50"
+                Style="{StaticResource AppButtonStyle}"
+                Clicked="SearchingClicked"/>
+
+            <ActivityIndicator
+                Grid.Column="2"
+                x:Name="LoadingIndicator"
+                IsRunning="False"
+                IsVisible="False"
+                HeightRequest="30"/>
         </Grid>
         <CollectionView
             Grid.Row="2"
             ItemsSource="{Binding SearchResults}"
             SelectionMode="Single"
             SelectionChanged="BookSelected">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout
+                    x:Name="SearchLayout"
+                    Orientation="Vertical"
+                    Span="1"
+                    HorizontalItemSpacing="12"
+                    VerticalItemSpacing="12"/>
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    Spacing="12"
+                    Padding="24"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center">
 
+                    <Label
+                        Text="Discover your next favourite book"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        HorizontalTextAlignment="Center"/>
+
+                    <Label
+                        Text="Search for a book or author to explore the Open Library catalogue."
+                        Style="{StaticResource AppSecondaryTextStyle}"
+                        HorizontalTextAlignment="Center"
+                        MaximumWidthRequest="350"
+                        FontSize="15"/>
+
+                    <Label
+                        Text="Try searching for Dune, Harry Potter or Stephen King."
+                        Style="{StaticResource AppSecondaryTextStyle}"
+                        HorizontalTextAlignment="Center"
+                        MaximumWidthRequest="350"
+                        FontSize="13"
+                        Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
             <CollectionView.ItemTemplate>
                 <DataTemplate>
+                    <Border Style="{StaticResource AppBookCardStyle}">
 
-                    <Grid ColumnDefinitions="80,*"
-                  Padding="10"
-                  ColumnSpacing="10">
+                        <Grid
+                            ColumnDefinitions="90,*"
+                            ColumnSpacing="16">
 
-                        <Image Grid.Column="0"
-                       Source="{Binding CoverImage}"
-                       HeightRequest="110"
-                       Aspect="AspectFit"/>
+                            <Image
+                                Source="{Binding CoverImage}"
+                                HeightRequest="135"
+                                Aspect="AspectFit"/>
 
-                        <VerticalStackLayout Grid.Column="1">
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="8"
+                                VerticalOptions="Center">
 
-                            <Label Text="{Binding Title}"
-                           FontAttributes="Bold"/>
+                                <Label
+                                    Text="{Binding Title}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding
+                                       Light={StaticResource TextPrimaryLight},
+                                       Dark={StaticResource TextPrimaryDark}}"/>
 
-                            <Label Text="{Binding Author}"/>
+                                <Label
+                                    Text="{Binding Author}"
+                                    Style="{StaticResource AppSecondaryTextStyle}"/>
 
-                            <Label Text="{Binding Year,
-                                  TargetNullValue='Unknown Year'}"/>
+                                <Label
+                                    Text="{Binding Year, TargetNullValue='Unknown Year'}"
+                                    Style="{StaticResource AppSecondaryTextStyle}"/>
 
-                        </VerticalStackLayout>
-                    </Grid>
+                                <Label
+                                    Text="View book details →"
+                                    FontSize="13"
+                                    TextColor="{AppThemeBinding
+                                        Light={StaticResource PrimaryLight},
+                                        Dark={StaticResource AppPrimaryDark}}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
         <Grid
+            Grid.Row="3"
             ColumnDefinitions="*,*,*,*"
-            Grid.Row="3">
+            ColumnSpacing="6"
+            Padding="6"
+            BackgroundColor="{AppThemeBinding
+                Light={StaticResource CardBackgroundLight},
+                Dark={StaticResource CardBackgroundDark}}">
             <Button
                 Text="Want to read"
                 Grid.Column="0"
-                FontSize="20"
-                Margin="10"
+                Style="{StaticResource AppNavButtonStyle}"
                 Clicked="WantToReadClicked"/>
             <Button
                 Text="Search"
                 Grid.Column="1"
-                FontSize="20"
-                Margin="10"
+                Style="{StaticResource AppActiveNavButtonStyle}"
                 Clicked="SearchClicked"/>
             <Button
                 Text="Library"
                 Grid.Column="2"
-                FontSize="20"
-                Margin="10"
+                Style="{StaticResource AppNavButtonStyle}"
                 Clicked="LibraryClicked"/>
             <Button
                 Text="Challenge"
                 Grid.Column="3"
-                FontSize="20"
-                Margin="10"
+                Style="{StaticResource AppNavButtonStyle}"
                 Clicked="ChallengeClicked"/>
-
         </Grid>
     </Grid>
 </ContentPage>

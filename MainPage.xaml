@@ -1,59 +1,77 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ReadingTracker.MainPage">
+             x:Class="ReadingTracker.MainPage"
+             BackgroundColor="{AppThemeBinding
+                Light={StaticResource AppBackgroundLight},
+                Dark={StaticResource AppBackgroundDark}}"
+             Shell.NavBarIsVisible="False"
+             SizeChanged="PageSizeChanged">
+    <!-->main grid-->
     <Grid 
         RowDefinitions="Auto,Auto,*,Auto"
-        Padding="30, 0" 
-        RowSpacing="25">
+        Padding="16,12"
+        RowSpacing="12">
+        <!--header grid-->
         <Grid
-            Grid.Row="0"    
-            RowDefinitions="Auto"
-            ColumnDefinitions="20*,*">
+            Grid.Row="0"
+            ColumnDefinitions="44,*,44"
+            HeightRequest="60">
+
             <Label
-                Padding="10"
-                Text="User Library"
-                FontSize="50"
-                FontFamily="AgravePro"
-                HorizontalOptions="Center"
-                Grid.Column="0"/>
-            <Button
-                Padding="10"
-                ImageSource="settings.png"
-                HeightRequest="5"
-                FontFamily="AgravePro"
                 Grid.Column="1"
-                Clicked="SettingsClicked"/>
+                Text="My Library"
+                Style="{StaticResource AppHeadingStyle}"/>
+
+            <ImageButton
+                 Grid.Column="2"
+                 Source="settings.png"
+                 WidthRequest="44"
+                 HeightRequest="44"
+                 Padding="10"
+                 CornerRadius="12"
+                 HorizontalOptions="Center"
+                 VerticalOptions="Center"
+                 BackgroundColor="{AppThemeBinding
+                     Light={StaticResource PrimaryLight},
+                     Dark={StaticResource AppPrimaryDark}}"
+                 Clicked="SettingsClicked"/>
         </Grid>
-        <VerticalStackLayout Grid.Row="1"
-                     Spacing="5"
-                     Padding="10">
+        <!--filters through the library-->
+        <VerticalStackLayout
+            Grid.Row="1"
+            Spacing="5"
+            Padding="10">
 
-            <SearchBar x:Name="LibrarySearchBar"
-               Placeholder="Search your library"
-               TextChanged="FilterChanged"/>
+            <SearchBar
+                x:Name="LibrarySearchBar"
+                Placeholder="Search your library"
+                TextChanged="FilterChanged"/>
 
-            <Grid ColumnDefinitions="*,*"
-          ColumnSpacing="10">
+            <Grid
+                ColumnDefinitions="*,*"
+                ColumnSpacing="10">
 
-                <Picker x:Name="StatusPicker"
-                Grid.Column="0"
-                SelectedIndex="0"
-                SelectedIndexChanged="FilterChanged">
-
+                <Picker
+                    x:Name="StatusPicker"
+                    Grid.Column="0"
+                    SelectedIndex="0"
+                    SelectedIndexChanged="FilterChanged">
+                    
                     <Picker.Items>
                         <x:String>All</x:String>
                         <x:String>Want to Read</x:String>
                         <x:String>Currently Reading</x:String>
                         <x:String>Completed</x:String>
                     </Picker.Items>
-
+                    
                 </Picker>
 
-                <Picker x:Name="SortPicker"
-                Grid.Column="1"
-                SelectedIndex="0"
-                SelectedIndexChanged="FilterChanged">
+                <Picker
+                    x:Name="SortPicker"
+                    Grid.Column="1"
+                    SelectedIndex="0"
+                    SelectedIndexChanged="FilterChanged">
 
                     <Picker.Items>
                         <x:String>Default</x:String>
@@ -67,99 +85,122 @@
             </Grid>
 
         </VerticalStackLayout>
+        <!--Book list-->
         <CollectionView
             Grid.Row="2"
             ItemsSource="{Binding Books}"
             SelectionMode="Single"
             SelectionChanged="BookSelected">
+            
             <CollectionView.ItemsLayout>
-                <LinearItemsLayout
+                <GridItemsLayout
+                    x:Name="LibraryLayout"
                     Orientation="Vertical"
-                    ItemSpacing="15"/>
+                    Span="1"
+                    HorizontalItemSpacing="12"
+                    VerticalItemSpacing="12"/>
             </CollectionView.ItemsLayout>
 
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Grid
-                        Margin="15"
-                        RowDefinitions="Auto,Auto"
-                        ColumnDefinitions="*,4*,4*,4*"
-                        BackgroundColor="MediumPurple">
+                    <Border Style="{StaticResource AppBookCardStyle}">
 
-                        <Image
-                            Margin="10"
-                            Grid.Row="0"
-                            Grid.RowSpan="2"
-                            Grid.Column="0"
-                            Aspect="AspectFit"
-                            Source="{Binding CoverImage}"/>
+                        <Grid
+                            ColumnDefinitions="90,*"
+                            ColumnSpacing="16">
 
-                        <Label
-                            Margin="10"
-                            Grid.Row="0"
-                            Grid.Column="1"
-                            Text="{Binding Title}"
-                            FontSize="20"/>
+                            <!--book cover-->
+                            <Image
+                                Grid.Column="0"
+                                Source="{Binding CoverImage}"
+                                Aspect="AspectFit"
+                                HeightRequest="135"
+                                VerticalOptions="Start"/>
 
-                        <Label
-                            Margin="10"
-                            Grid.Row="0"
-                            Grid.Column="2"
-                            Text="{Binding Author}"
-                            FontSize="20"/>
+                            <!--book info-->
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="6">
 
-                        <Label
-                        Margin="10"
-                        Grid.Row="0"
-                        Grid.Column="3"
-                        Text="{Binding Year}"
-                        FontSize="20"/>
+                                <Label
+                                    Text="{Binding Title}"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding
+                                        Light={StaticResource TextPrimaryLight},
+                                        Dark={StaticResource TextPrimaryDark}}"/>
 
-                        <Label
-                        Margin="10"
-                        Grid.Row="1"
-                        Grid.Column="1"
-                        Grid.ColumnSpan="2"
-                        Text="{Binding Rating}"
-                        FontSize="20"/>
+                                <Label
+                                    Text="{Binding Author}"
+                                    Style="{StaticResource AppSecondaryTextStyle}"/>
 
-                        <Label
-                        Margin="10"
-                        Grid.Row="1"
-                        Grid.Column="3"
-                        Text="{Binding CompletionDate,
-                               StringFormat='{0:yyyy}'}"
-                        FontSize="20"/>
-                    </Grid>
+                                <Label
+                                    Text="{Binding Year}"
+                                    Style="{StaticResource AppSecondaryTextStyle}"/>
+
+                                <Label
+                                    Text="{Binding Status}"
+                                    FontSize="13"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding
+                                        Light={StaticResource PrimaryLight},
+                                        Dark={StaticResource AppPrimaryDark}}"/>
+
+                                <ProgressBar
+                                    Progress="{Binding ReadingProgress}" 
+                                    ProgressColor="{AppThemeBinding
+                                        Light={StaticResource PrimaryLight},
+                                        Dark={StaticResource AppPrimaryDark}}"
+                                    HeightRequest="6"
+                                    IsVisible="{Binding ShowProgress}"/>
+
+                                <Label
+                                    Text="{Binding ProgressText}"
+                                    Style="{StaticResource AppSecondaryTextStyle}"
+                                    FontSize="12"/>
+
+                                <Label
+                                    Text="{Binding Rating, StringFormat='★ {0}/5'}"
+                                    TextColor="{StaticResource RatingColor}"
+                                    FontSize="14"/>
+
+                                <Label
+                                    Text="{Binding CompletionDate, StringFormat='Completed: {0:yyyy}', TargetNullValue=''}"
+                                    Style="{StaticResource AppSecondaryTextStyle}"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+        <!--grid for nav buttons-->
         <Grid
+            Grid.Row="3"
             ColumnDefinitions="*,*,*,*"
-            Grid.Row="3">
+            ColumnSpacing="6"
+            Padding="6"
+            BackgroundColor="{AppThemeBinding
+                Light={StaticResource CardBackgroundLight},
+                Dark={StaticResource CardBackgroundDark}}">
             <Button
                 Text="Want to read"
                 Grid.Column="0"
-                FontSize="20"
-                Margin="10"
+                Style="{StaticResource AppNavButtonStyle}"
                 Clicked="WantToReadClicked"/>
             <Button
                 Text="Search"
                 Grid.Column="1"
-                FontSize="20"
-                Margin="10"
+                Style="{StaticResource AppNavButtonStyle}"
                 Clicked="SearchClicked"/>
             <Button
                 Text="Library"
                 Grid.Column="2"
-                FontSize="20"
-                Margin="10"
+                Style="{StaticResource AppActiveNavButtonStyle}"
                 Clicked="LibraryClicked"/>
             <Button
                 Text="Challenge"
                 Grid.Column="3"
-                FontSize="20"
-                Margin="10"
+                Style="{StaticResource AppNavButtonStyle}"
                 Clicked="ChallengeClicked"/>
         </Grid>
     </Grid>

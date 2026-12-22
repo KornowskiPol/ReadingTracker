@@ -8,13 +8,14 @@ public partial class BookDetailsPage : ContentPage, IQueryAttributable
     {
         InitializeComponent();
     }
-
+    //retrieves book from navigation parameters and binds it to the page
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
         Book book = (Book)query["SelectedBook"];
 
         BindingContext = book;
     }
+    //validates reading progress, updates book completion date and saves changes to library
     private async void SaveClicked(object sender, EventArgs e)
     {
         if (BindingContext is Book book)
@@ -61,7 +62,8 @@ public partial class BookDetailsPage : ContentPage, IQueryAttributable
             await Shell.Current.GoToAsync("..");
         }
     }
-        private async void DeleteClicked(object sender, EventArgs e)
+    //handles the delete button click event, confirms deletion and removes book from library
+    private async void DeleteClicked(object sender, EventArgs e)
     {
         if (BindingContext is not Book book)
         {
@@ -104,6 +106,7 @@ public partial class BookDetailsPage : ContentPage, IQueryAttributable
 
         await Shell.Current.GoToAsync("..");
     }
+    //handles the change cover button click event, allows user to select a new cover image
     private async void ChangeCoverClicked(object sender, EventArgs e)
     {
         if (BindingContext is not Book book)
@@ -152,6 +155,7 @@ public partial class BookDetailsPage : ContentPage, IQueryAttributable
                 "OK");
         }
     }
+    //handles the restore cover button click event, reverts to the original cover image
     private async void RestoreCoverClicked(object sender, EventArgs e)
     {
         if (BindingContext is not Book book)

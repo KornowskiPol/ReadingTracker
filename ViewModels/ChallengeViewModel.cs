@@ -16,7 +16,7 @@ namespace ReadingTracker.ViewModels
         public double AverageRating { get; set; }
 
         public double Progress { get; set; }
-
+        //calculates reading statistics, average book rating and progress towards the annual reading goal
         public void CalculateStatistics()
         {
             TotalBooks = LibraryService.Books.Count;

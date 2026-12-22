@@ -1,44 +1,101 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage x:Class="ReadingTracker.Views.SettingsPage"
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             BackgroundColor="{AppThemeBinding
+                 Light={StaticResource AppBackgroundLight},
+                 Dark={StaticResource AppBackgroundDark}}">
     <ScrollView>
-        <VerticalStackLayout Padding="20"
-                         Spacing="15">
+        <VerticalStackLayout
+            Padding="16"
+            Spacing="16"
+            MaximumWidthRequest="700"
+            HorizontalOptions="Fill">
 
-            <Label Text="Settings"
-               FontSize="30"
-               FontAttributes="Bold"/>
+            <Label
+                Text="Settings"
+                Style="{StaticResource AppHeadingStyle}"/>
 
-            <Label Text="Annual Reading Goal"/>
+            <!-- Reading Goal -->
+            <Border
+                Style="{StaticResource AppBookCardStyle}"
+                Padding="20">
 
-            <Entry x:Name="GoalEntry"
-               Keyboard="Numeric"/>
+                <VerticalStackLayout Spacing="10">
 
-            <Label Text="Application Theme"/>
+                    <Label
+                        Text="Reading Goal"
+                        FontSize="20"
+                        FontAttributes="Bold"/>
 
-            <Picker x:Name="ThemePicker">
-                <Picker.Items>
-                    <x:String>System</x:String>
-                    <x:String>Light</x:String>
-                    <x:String>Dark</x:String>
-                </Picker.Items>
-            </Picker>
+                    <Label
+                        Text="Set how many books you want to read this year."
+                        Style="{StaticResource AppSecondaryTextStyle}"/>
 
-            <Label Text="Default Library Sorting"/>
+                    <Entry
+                        x:Name="GoalEntry"
+                        Keyboard="Numeric"
+                        Placeholder="Number of books"/>
+                </VerticalStackLayout>
+            </Border>
 
-            <Picker x:Name="SortPicker">
-                <Picker.Items>
-                    <x:String>Default</x:String>
-                    <x:String>Title</x:String>
-                    <x:String>Rating</x:String>
-                    <x:String>Year</x:String>
-                </Picker.Items>
-            </Picker>
+            <!--appearance-->
+            <Border
+                Style="{StaticResource AppBookCardStyle}"
+                Padding="20">
 
-            <Button Text="Save Settings"
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="Appearance"
+                        FontSize="20"
+                        FontAttributes="Bold"/>
+
+                    <Label
+                        Text="Choose how your application looks."
+                        Style="{StaticResource AppSecondaryTextStyle}"/>
+
+                    <Picker x:Name="ThemePicker">
+                        <Picker.Items>
+                            <x:String>System</x:String>
+                            <x:String>Light</x:String>
+                            <x:String>Dark</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+            </Border>
+
+            <!--library preferences-->
+            <Border
+                Style="{StaticResource AppBookCardStyle}"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        Text="Library Preferences"
+                        FontSize="20"
+                        FontAttributes="Bold"/>
+
+                    <Label
+                        Text="Choose how books are sorted by default."
+                        Style="{StaticResource AppSecondaryTextStyle}"/>
+
+                    <Picker x:Name="SortPicker">
+                        <Picker.Items>
+                            <x:String>Default</x:String>
+                            <x:String>Title</x:String>
+                            <x:String>Rating</x:String>
+                            <x:String>Year</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                Text="Save Settings"
+                Style="{StaticResource AppButtonStyle}"
                 Clicked="SaveClicked"/>
-
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

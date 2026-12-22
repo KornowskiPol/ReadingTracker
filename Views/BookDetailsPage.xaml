@@ -1,82 +1,163 @@
 <?xml version="1.0" encoding="utf-8" ?>
-    <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker.Views.BookDetailsPage"
-             Title="BookDetailsPage">
+             Title="BookDetailsPage"
+             BackgroundColor="{AppThemeBinding
+                Light={StaticResource AppBackgroundLight},
+                Dark={StaticResource AppBackgroundDark}}">  
     <ScrollView>
         <VerticalStackLayout
-        Padding="20"
-        Spacing="15">
+            Padding="16"
+            Spacing="16"
+            MaximumWidthRequest="800"
+            HorizontalOptions="Fill">
 
-            <Image
-            Source="{Binding CoverImage}"
-            HeightRequest="200"
-            Aspect="AspectFit"/>
-            <Button Text="Change Book Cover"
-        Clicked="ChangeCoverClicked"/>
+            <Border
+                Style="{StaticResource AppBookCardStyle}"
+                Padding="20">
+                <VerticalStackLayout Spacing="12">
 
-            <Button Text="Restore Original Cover"
-        Clicked="RestoreCoverClicked"/>
-            <Label
-            Text="{Binding Title}"
-            FontSize="30"
-            HorizontalOptions="Center"/>
+                    <Image
+                        Source="{Binding CoverImage}"
+                        HeightRequest="220"
+                        Aspect="AspectFit"/>
 
-            <Label
-            Text="{Binding Author}"
-            FontSize="20"
-            HorizontalOptions="Center"/>
+                    <Label
+                        Text="{Binding Title}"
+                        Style="{StaticResource AppHeadingStyle}"
+                        HorizontalTextAlignment="Center"/>
 
-            <Label Text="Reading Status"/>
+                    <Label
+                        Text="{Binding Author}"
+                        Style="{StaticResource AppSecondaryTextStyle}"
+                        HorizontalTextAlignment="Center"
+                        FontSize="16"/>
 
-            <Picker SelectedItem="{Binding Status, Mode=TwoWay}">
-                <Picker.Items>
-                    <x:String>Want to Read</x:String>
-                    <x:String>Currently Reading</x:String>
-                    <x:String>Completed</x:String>
-                </Picker.Items>
-            </Picker>
+                    <Label
+                        Text="{Binding Year}"
+                        Style="{StaticResource AppSecondaryTextStyle}"
+                        HorizontalTextAlignment="Center"/>
 
-            <Label Text="Current Page"/>
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="10">
 
-            <Entry
-                Keyboard="Numeric"
-                Text="{Binding CurrentPage, Mode=TwoWay}"
-                x:Name="CurrentPageEntry"/>
+                        <Button
+                            Text="Change Cover"
+                            Style="{StaticResource AppNavButtonStyle}"
+                            Clicked="ChangeCoverClicked"/>
 
-            <Label Text="Total Pages"/>
+                        <Button Grid.Column="1"
+                            Text="Restore Cover"
+                            Style="{StaticResource AppNavButtonStyle}"
+                            Clicked="RestoreCoverClicked"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
 
-            <Entry
-                Keyboard="Numeric"
-                Text="{Binding TotalPages, Mode=TwoWay}"
-                x:Name="TotalPagesEntry"/>
+            <Border
+                Style="{StaticResource AppBookCardStyle}"
+                Padding="20">
 
-            <Label Text="Rating"/>
+                <VerticalStackLayout Spacing="12">
 
-            <Picker SelectedIndex="{Binding Rating, Mode=TwoWay}">
-                <Picker.Items>
-                    <x:String>Not rated</x:String>
-                    <x:String>★</x:String>
-                    <x:String>★★</x:String>
-                    <x:String>★★★</x:String>
-                    <x:String>★★★★</x:String>
-                    <x:String>★★★★★</x:String>
-                </Picker.Items>
-            </Picker>
+                    <Label
+                        Text="Reading Progress"
+                        FontSize="22"
+                        FontAttributes="Bold"/>
 
-            <Label Text="Review"/>
+                    <Label
+                        Text="Reading status"
+                        Style="{StaticResource AppSecondaryTextStyle}"/>
 
-            <Editor
-    Text="{Binding Review, Mode=TwoWay}"
-    Placeholder="Write your review..."
-    HeightRequest="100"/>
-            <Button Text="Save Changes"
-                    Clicked="SaveClicked"/>
-            <Button Text="Delete Book"
-        BackgroundColor="DarkRed"
-        TextColor="White"
-        Clicked="DeleteClicked"/>
+                    <Picker SelectedItem="{Binding Status, Mode=TwoWay}">
+                        <Picker.Items>
+                            <x:String>Want to Read</x:String>
+                            <x:String>Currently Reading</x:String>
+                            <x:String>Completed</x:String>
+                        </Picker.Items>
+                    </Picker>
 
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="12">
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label
+                                Text="Current page"
+                                Style="{StaticResource AppSecondaryTextStyle}"/>
+
+                            <Entry
+                                x:Name="CurrentPageEntry"
+                                Text="{Binding CurrentPage, Mode=TwoWay}"
+                                Keyboard="Numeric"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="6">
+
+                            <Label
+                                Text="Total pages"
+                                Style="{StaticResource AppSecondaryTextStyle}"/>
+
+                            <Entry
+                                x:Name="TotalPagesEntry"
+                                Text="{Binding TotalPages, Mode=TwoWay}"
+                                Keyboard="Numeric"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                Style="{StaticResource AppBookCardStyle}"
+                Padding="20">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Rating and Review"
+                        FontSize="22"
+                        FontAttributes="Bold"/>
+
+                    <Picker
+                        SelectedIndex="{Binding Rating, Mode=TwoWay}"
+                        Title="Select rating">
+
+                        <Picker.Items>
+                            <x:String>Not rated</x:String>
+                            <x:String>★</x:String>
+                            <x:String>★★</x:String>
+                            <x:String>★★★</x:String>
+                            <x:String>★★★★</x:String>
+                            <x:String>★★★★★</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                    <Editor
+                        Text="{Binding Review, Mode=TwoWay}"
+                        Placeholder="Write your thoughts about this book..."
+                        AutoSize="TextChanges"
+                        MinimumHeightRequest="120"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                Text="Save Changes"
+                Style="{StaticResource AppButtonStyle}"
+                Clicked="SaveClicked"/>
+
+            <Button
+                Text="Delete Book"
+                BackgroundColor="{StaticResource DeleteColor}"
+                TextColor="White"
+                CornerRadius="12"
+                FontAttributes="Bold"
+                HeightRequest="48"
+                Clicked="DeleteClicked"/>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

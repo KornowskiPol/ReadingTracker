@@ -7,6 +7,7 @@ public partial class Challenge : ContentPage
 	{
 		InitializeComponent();
 	}
+    //recalculates and displays statistics when page loads
     protected override void OnAppearing()
     {
         base.OnAppearing();
@@ -17,6 +18,7 @@ public partial class Challenge : ContentPage
 
         BindingContext = viewModel;
     }
+    //main 4 nav buttons logic
     private async void WantToReadClicked(object sender, EventArgs e)
     {
         if (Shell.Current.CurrentPage is not WantToRead)

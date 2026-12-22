@@ -11,12 +11,14 @@ public partial class WantToRead : ContentPage
 
         BindingContext = viewModel;
     }
+    //loads books when opened
     protected override void OnAppearing()
     {
         base.OnAppearing();
 
         viewModel.LoadBooks();
     }
+    //navigates to book details page and passes the selected book
     private async void BookSelected(object sender, SelectionChangedEventArgs e)
     {
         if (e.CurrentSelection.FirstOrDefault() is Book selectedBook)
@@ -32,6 +34,7 @@ public partial class WantToRead : ContentPage
                 "BookDetailsPage", parameters);
         }
     }
+    //main 4 nav buttons logic
     private async void WantToReadClicked(object sender, EventArgs e)
     {
         if (Shell.Current.CurrentPage is not WantToRead)
@@ -60,4 +63,24 @@ public partial class WantToRead : ContentPage
             await Shell.Current.GoToAsync("//MainPage");
         }
     }
+    //adjust number of columns in grid to fit screen size
+    private void PageSizeChanged(object sender, EventArgs e)
+    {
+        if (WantToReadLayout == null)
+            return;
+
+        if (Width >= 1200)
+        {
+            WantToReadLayout.Span = 3;
+        }
+        else if (Width >= 800)
+        {
+            WantToReadLayout.Span = 2;
+        }
+        else
+        {
+            WantToReadLayout.Span = 1;
+        }
+    }
+
 }

@@ -12,6 +12,7 @@ public partial class SearchPage : ContentPage
 		InitializeComponent();
         BindingContext = viewModel;
     }
+    //validates search input, retrieves books and manages the loading indicator and handles errors and empty results
     private async void SearchingClicked(object sender, EventArgs e)
     {
         string search = BookSearchBar.Text?.Trim() ?? "";
@@ -78,6 +79,7 @@ public partial class SearchPage : ContentPage
             await Shell.Current.GoToAsync("//MainPage");
         }
     }
+    //navigates to search details page and passes selected book from search results
     private async void BookSelected(
      object sender, SelectionChangedEventArgs e)
     {
@@ -93,6 +95,25 @@ public partial class SearchPage : ContentPage
 
             await Shell.Current.GoToAsync(
                 "SearchDetailsPage", parameters);
+        }
+    }
+    //adjusts the number of columns in the search results based on the page width
+    private void PageSizeChanged(object sender, EventArgs e)
+    {
+        if (SearchLayout == null)
+            return;
+
+        if (Width >= 1200)
+        {
+            SearchLayout.Span = 3;
+        }
+        else if (Width >= 800)
+        {
+            SearchLayout.Span = 2;
+        }
+        else
+        {
+            SearchLayout.Span = 1;
         }
     }
 }

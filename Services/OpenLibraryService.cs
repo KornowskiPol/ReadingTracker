@@ -7,6 +7,7 @@ namespace ReadingTracker.Services
     {
         private static readonly HttpClient client = new();
         private static readonly Dictionary<string, List<OpenLibraryBook>> cache = new();
+        //initializes the OpenLibraryService class, setting the User-Agent header and request timeout for the HttpClient
         static OpenLibraryService()
         {
             client.DefaultRequestHeaders.UserAgent
@@ -14,7 +15,7 @@ namespace ReadingTracker.Services
 
             client.Timeout = TimeSpan.FromSeconds(15);
         }
-
+        //performs a search for book using the API, returning a list of objects
         public static async Task<List<OpenLibraryBook>> SearchAsync(string search)
         {
             await LoadCacheAsync();
@@ -51,8 +52,9 @@ namespace ReadingTracker.Services
 
             return books;
         }
+        //defines the path for the cache file used to store search results
         private static readonly string CachePath =
-    Path.Combine(FileSystem.AppDataDirectory, "searchcache.json");
+        Path.Combine(FileSystem.AppDataDirectory, "searchcache.json");
 
         private static bool cacheLoaded = false;
         private static async Task SaveCacheAsync()
@@ -68,6 +70,7 @@ namespace ReadingTracker.Services
                 System.Diagnostics.Debug.WriteLine(ex.Message);
             }
         }
+        //loads the cache from the cache file, if it exists, and populates the cache dictionary with the saved search results
         private static async Task LoadCacheAsync()
         {
             if (cacheLoaded)

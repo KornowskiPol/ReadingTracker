@@ -1,35 +1,90 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage x:Class="ReadingTracker.Views.SearchDetailsPage"
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             BackgroundColor="{AppThemeBinding
+                Light={StaticResource AppBackgroundLight},
+                Dark={StaticResource AppBackgroundDark}}">
+    <!--displays details about the book selected-->
     <ScrollView>
-        <VerticalStackLayout Padding="20"
-                         Spacing="15">
+        <VerticalStackLayout
+            Padding="16"
+            Spacing="16"
+            MaximumWidthRequest="700"
+            HorizontalOptions="Center">
+            <!--style and main info-->
+            <Border
+                Style="{StaticResource AppBookCardStyle}"
+                Padding="24">
+                <VerticalStackLayout Spacing="16">
 
-            <Image Source="{Binding CoverImage}"
-               HeightRequest="250"
-               Aspect="AspectFit"/>
+                    <Image
+                        Source="{Binding CoverImage}"
+                        HeightRequest="280"
+                        Aspect="AspectFit"/>
 
-            <Label Text="{Binding Title}"
-               FontSize="26"
-               FontAttributes="Bold"
-               HorizontalTextAlignment="Center"/>
+                    <Label
+                        Text="{Binding Title}"
+                        Style="{StaticResource AppHeadingStyle}"
+                        HorizontalTextAlignment="Center"/>
 
-            <Label Text="{Binding Author}"
-               FontSize="18"
-               HorizontalTextAlignment="Center"/>
+                    <Label
+                        Text="{Binding Author}"
+                        Style="{StaticResource AppSecondaryTextStyle}"
+                        FontSize="18"
+                        HorizontalTextAlignment="Center"/>
 
-            <Label Text="{Binding Year,
-                      StringFormat='Published: {0}',
-                      TargetNullValue='Unknown publication year'}"/>
+                    <BoxView
+                        HeightRequest="1"
+                        Color="{AppThemeBinding
+                            Light={StaticResource BorderLight},
+                            Dark={StaticResource BorderDark}}"/>
+                    <!--details-->
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        ColumnSpacing="16">
 
-            <Label Text="{Binding EditionCount,
-                      StringFormat='Available editions: {0}',
-                      TargetNullValue='Unknown edition count'}"/>
+                        <VerticalStackLayout Spacing="8">
 
-            <Button Text="Add to Library"
+                            <Label
+                                Text="Published"
+                                Style="{StaticResource AppSecondaryTextStyle}"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                Text="{Binding Year, TargetNullValue='Unknown'}"
+                                FontSize="24"
+                                FontAttributes="Bold"
+                                HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="8">
+
+                            <Label
+                                Text="Editions"
+                                Style="{StaticResource AppSecondaryTextStyle}"
+                                HorizontalTextAlignment="Center"/>
+
+                            <Label
+                                Text="{Binding EditionCount, TargetNullValue='Unknown'}"
+                                FontSize="24"
+                                FontAttributes="Bold"
+                                HorizontalTextAlignment="Center"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+            <!--button to add to library-->
+            <Button
+                Text="Add to My Library"
+                Style="{StaticResource AppButtonStyle}"
                 Clicked="AddClicked"/>
 
+            <Label
+                Text="This book will be added to your Want to Read list."
+                Style="{StaticResource AppSecondaryTextStyle}"
+                HorizontalTextAlignment="Center"/>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

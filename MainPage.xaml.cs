@@ -14,6 +14,7 @@ namespace ReadingTracker
             InitializeComponent();
             BindingContext = viewModel;
         }
+        //main 4 nav buttons logic
         private async void SettingsClicked(object sender, EventArgs e)
         {
             if (Shell.Current.CurrentPage is not SettingsPage)
@@ -42,6 +43,7 @@ namespace ReadingTracker
                 await Shell.Current.GoToAsync("Challenge");
             }
         }
+        //other nav buttons logic
         private async void LibraryClicked(object sender, EventArgs e)
         {
             if (Shell.Current.CurrentPage is not MainPage)
@@ -63,8 +65,9 @@ namespace ReadingTracker
                 await Shell.Current.GoToAsync("BookDetailsPage", parameters);
             }
         }
+        //prevents saved library from being loaded again 
         private bool _isLoaded = false;
-
+        //loads saved library first time and refreshes sorting preferences and filters whene page appears
         protected override async void OnAppearing()
         {
             base.OnAppearing();
@@ -83,14 +86,16 @@ namespace ReadingTracker
                         "OK");
                 }
             }
+            //apply userssorting method and refresh library
             SortPicker.SelectedItem = SettingsService.DefaultSort;
             ApplyFilters();
         }
+        //when user changes filter applies new filter and refreshes library
         private void FilterChanged(object sender, EventArgs e)
         {
             ApplyFilters();
         }
-
+        //filters and sorts library based on the users search input and selected preference
         private void ApplyFilters()
         {
             if (LibrarySearchBar == null ||
@@ -107,6 +112,25 @@ namespace ReadingTracker
             string sort = SortPicker.SelectedItem?.ToString() ?? "Default";
 
             viewModel.FilterBooks(search, status, sort);
+        }
+        //adjust number of columns in grid to fit screen size
+        private void PageSizeChanged(object sender, EventArgs e)
+        {
+            if (LibraryLayout == null)
+                return;
+
+            if (Width >= 1200)
+            {
+                LibraryLayout.Span = 3;
+            }
+            else if (Width >= 800)
+            {
+                LibraryLayout.Span = 2;
+            }
+            else
+            {
+                LibraryLayout.Span = 1;
+            }
         }
 
     }

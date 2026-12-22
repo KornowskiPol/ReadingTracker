@@ -46,9 +46,45 @@ namespace ReadingTracker.Models
             }
         }
         public string OriginalCoverImage { get; set; } = "";
-        public string Status { get; set; } = "Want to Read";
-        public int CurrentPage { get; set; }
-        public int TotalPages { get; set; }
+        private string _status = "Want to Read";
+
+        public string Status
+        {
+            get => _status;
+            set
+            {
+                _status = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(ShowProgress));
+            }
+        }
+        private int _currentPage;
+
+        public int CurrentPage
+        {
+            get => _currentPage;
+            set
+            {
+                _currentPage = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(ReadingProgress));
+                OnPropertyChanged(nameof(ProgressText));
+            }
+        }
+        private int _totalPages;
+
+        public int TotalPages
+        {
+            get => _totalPages;
+            set
+            {
+                _totalPages = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(ReadingProgress));
+                OnPropertyChanged(nameof(ProgressText));
+                OnPropertyChanged(nameof(ShowProgress));
+            }
+        }
         public string Review { get; set; } = "";
         public string Key { get; set; } = "";
         public event PropertyChangedEventHandler? PropertyChanged;
@@ -60,5 +96,15 @@ namespace ReadingTracker.Models
                 this,
                 new PropertyChangedEventArgs(propertyName));
         }
+        public double ReadingProgress =>
+    TotalPages > 0
+        ? Math.Clamp((double)CurrentPage / TotalPages, 0, 1)
+        : 0;
+
+        public string ProgressText =>
+            $"{CurrentPage} / {TotalPages} pages";
+        public bool ShowProgress =>
+    Status != "Want to Read" && TotalPages > 0;
     }
+
 }

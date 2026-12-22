@@ -6,28 +6,11 @@ namespace ReadingTracker.Services
 {
     public static class LibraryService
     {
+        
         public static ObservableCollection<Book> Books { get; } = new();
+        //defines the path for the file used to store the library data in JSON
         private static readonly string FilePath = Path.Combine(FileSystem.AppDataDirectory, "books.json");
-        static LibraryService()
-        {
-            Books.Add(new Book
-            {
-                Title = "The Hobbit",
-                Author = "J.R.R. Tolkien",
-                Year = 1937,
-                Rating = 5,
-                CoverImage = "dotnet_bot.png"
-            });
-
-            Books.Add(new Book
-            {
-                Title = "1984",
-                Author = "George Orwell",
-                Year = 1949,
-                Rating = 4,
-                CoverImage = "dotnet_bot.png"
-            });
-        }
+        //saves the current state of the library to JSON
         public static async Task<bool> SaveAsync()
         {
             try
@@ -45,6 +28,7 @@ namespace ReadingTracker.Services
                 return false;
             }
         }
+        //loads the library data from JSON
         public static async Task<bool> LoadAsync()
         {
             try

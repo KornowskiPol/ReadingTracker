@@ -12,7 +12,7 @@ namespace ReadingTracker.ViewModels
     public class WantToReadViewModel
     {
         public ObservableCollection<Book> Books { get; } = new();
-
+        //filters the books in the library to only include those with a status of "Want to Read" and updates the Books collection accordingly
         public void LoadBooks()
         {
             Books.Clear();

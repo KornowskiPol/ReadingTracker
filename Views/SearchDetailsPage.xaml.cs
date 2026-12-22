@@ -9,13 +9,13 @@ public partial class SearchDetailsPage : ContentPage, IQueryAttributable
     {
         InitializeComponent();
     }
-
+    //retrieves book from navigation parameters and sets it as the pages binding context
     public void ApplyQueryAttributes(
         IDictionary<string, object> query)
     {
         BindingContext = query["SelectedBook"];
     }
-
+    //adds selected book to library, prevents duplicates and removes book if saving fails
     private async void AddClicked(object sender, EventArgs e)
     {
         if (BindingContext is not OpenLibraryBook selectedBook)

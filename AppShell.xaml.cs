@@ -10,6 +10,7 @@ namespace ReadingTracker
         {
 
             InitializeComponent();
+            //registers routes for nav
             Routing.RegisterRoute(nameof(SearchPage), typeof(SearchPage));
             Routing.RegisterRoute(nameof(WantToRead), typeof(WantToRead));
             Routing.RegisterRoute(nameof(Challenge), typeof(Challenge));

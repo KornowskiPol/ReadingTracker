@@ -1,73 +1,169 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage x:Class="ReadingTracker.Views.Challenge"
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{AppThemeBinding
+                Light={StaticResource AppBackgroundLight},
+                Dark={StaticResource AppBackgroundDark}}">
     <Grid
         RowDefinitions="*, auto"
-        Padding="30, 0" 
-        RowSpacing="25">
-        <VerticalStackLayout Spacing="15"
-                     Padding="20"
-                                 Grid.Row="0">
-        <Label Text="Annual Reading Challenge"
-           FontSize="25"
-           FontAttributes="Bold"/>
+        Padding="16,12"
+        RowSpacing="12">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="16">
+                <Border
+                    Style="{StaticResource AppBookCardStyle}"
+                    Padding="24">
+                    <VerticalStackLayout Spacing="16">
 
-        <Label Text="{Binding Goal,
-                  StringFormat='Annual Goal: {0} books'}"/>
+                        <Label
+                            Text="Annual Reading Goal"
+                            Style="{StaticResource AppHeadingStyle}"/>
+                        <!--displays number of books completed-->
+                        <Label
+                            Text="{Binding CompletedBooks}"
+                            FontSize="48"
+                            FontAttributes="Bold"
+                            HorizontalOptions="Center"
+                            TextColor="{AppThemeBinding
+                                Light={StaticResource PrimaryLight},
+                                Dark={StaticResource AppPrimaryDark}}"/>
+                        <!--displays goal-->
+                        <Label
+                            Text="{Binding Goal, StringFormat='of {0} books completed'}"
+                            Style="{StaticResource AppSecondaryTextStyle}"
+                            HorizontalOptions="Center"/>
 
-        <Label Text="{Binding CompletedBooks,
-                  StringFormat='Books Completed: {0}'}"/>
+                        <ProgressBar
+                            Progress="{Binding Progress}"
+                            HeightRequest="10"
+                            ProgressColor="{AppThemeBinding
+                                Light={StaticResource PrimaryLight},
+                                Dark={StaticResource AppPrimaryDark}}"/>
+                        <!--displays progress percentage-->
+                        <Label
+                            Text="{Binding Progress, StringFormat='{0:P0} complete'}"
+                            HorizontalOptions="Center"
+                            FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+                </Border>
+                <Label
+                    Text="Your Statistics"
+                    FontSize="22"
+                    FontAttributes="Bold"/>
 
-        <ProgressBar Progress="{Binding Progress}"
-                 ProgressColor="MediumPurple"
-                 HeightRequest="15"/>
+                <Grid
+                    ColumnDefinitions="*,*"
+                    RowDefinitions="Auto,Auto"
+                    ColumnSpacing="12"
+                    RowSpacing="12">
 
-        <Label Text="{Binding Progress,
-                  StringFormat='{0:P0} completed'}"
-           HorizontalOptions="Center"/>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource AppBookCardStyle}">
 
-        <Label Text="Reading Statistics"
-           FontSize="25"
-           FontAttributes="Bold"/>
+                        <VerticalStackLayout Spacing="8">
 
-        <Label Text="{Binding TotalBooks,
-                  StringFormat='Total Books: {0}'}"/>
+                            <Label 
+                                Text="Total Books"
+                                Style="{StaticResource AppSecondaryTextStyle}"/>
 
-        <Label Text="{Binding CurrentlyReading,
-                  StringFormat='Currently Reading: {0}'}"/>
+                            <Label
+                                Text="{Binding TotalBooks}"
+                                FontSize="32"
+                                FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                    </Border>
 
-        <Label Text="{Binding AverageRating,
-                  StringFormat='Average Rating: {0:F1}/5'}"/>
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource AppBookCardStyle}">
 
-      </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label
+                                Text="Currently Reading"
+                                Style="{StaticResource AppSecondaryTextStyle}"/>
+
+                            <Label
+                                Text="{Binding CurrentlyReading}"
+                                FontSize="32"
+                                FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource AppBookCardStyle}">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label
+                                Text="Completed This Year"
+                                Style="{StaticResource AppSecondaryTextStyle}"/>
+
+                            <Label
+                                Text="{Binding CompletedBooks}"
+                                FontSize="32"
+                                FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource AppBookCardStyle}">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label
+                                Text="Average Rating"
+                                Style="{StaticResource AppSecondaryTextStyle}"/>
+
+                            <Label
+                                Text="{Binding AverageRating, StringFormat='★ {0:F1}'}"
+                                FontSize="32"
+                                FontAttributes="Bold"
+                                TextColor="{AppThemeBinding
+                                    Light=#946126,
+                                    Dark=#E5B849}"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
         <Grid
-    ColumnDefinitions="*,*,*,*"
-    Grid.Row="1">
+            Grid.Row="1"
+            ColumnDefinitions="*,*,*,*"
+            ColumnSpacing="6"
+            Padding="6"
+            BackgroundColor="{AppThemeBinding
+                Light={StaticResource CardBackgroundLight},
+                Dark={StaticResource CardBackgroundDark}}">
             <Button
-        Text="Want to read"
-        Grid.Column="0"
-        FontSize="20"
-        Margin="10"
-        Clicked="WantToReadClicked"/>
+                Text="Want to read"
+                Grid.Column="0"
+                Style="{StaticResource AppNavButtonStyle}"
+                Clicked="WantToReadClicked"/>
             <Button
-        Text="Search"
-        Grid.Column="1"
-        FontSize="20"
-        Margin="10"
-        Clicked="SearchClicked"/>
+                Text="Search"
+                Grid.Column="1"
+                Style="{StaticResource AppNavButtonStyle}"
+                Clicked="SearchClicked"/>
             <Button
-        Text="Library"
-        Grid.Column="2"
-        FontSize="20"
-        Margin="10"
-        Clicked="LibraryClicked"/>
+                Text="Library"
+                Grid.Column="2"
+                Style="{StaticResource AppNavButtonStyle}"
+                Clicked="LibraryClicked"/>
             <Button
-        Text="Challenge"
-        Grid.Column="3"
-        FontSize="20"
-        Margin="10"
-        Clicked="ChallengeClicked"/>
+                Text="Challenge"
+                Grid.Column="3"
+                Style="{StaticResource AppActiveNavButtonStyle}"
+                Clicked="ChallengeClicked"/>
 
         </Grid>
     </Grid>
