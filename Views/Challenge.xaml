@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="ReadingTracker.Views.Challenge"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Grid
+        RowDefinitions="*, auto"
+        Padding="30, 0" 
+        RowSpacing="25">
+        <VerticalStackLayout Spacing="15"
+                     Padding="20"
+                                 Grid.Row="0">
+        <Label Text="Annual Reading Challenge"
+           FontSize="25"
+           FontAttributes="Bold"/>
+
+        <Label Text="{Binding Goal,
+                  StringFormat='Annual Goal: {0} books'}"/>
+
+        <Label Text="{Binding CompletedBooks,
+                  StringFormat='Books Completed: {0}'}"/>
+
+        <ProgressBar Progress="{Binding Progress}"
+                 ProgressColor="MediumPurple"
+                 HeightRequest="15"/>
+
+        <Label Text="{Binding Progress,
+                  StringFormat='{0:P0} completed'}"
+           HorizontalOptions="Center"/>
+
+        <Label Text="Reading Statistics"
+           FontSize="25"
+           FontAttributes="Bold"/>
+
+        <Label Text="{Binding TotalBooks,
+                  StringFormat='Total Books: {0}'}"/>
+
+        <Label Text="{Binding CurrentlyReading,
+                  StringFormat='Currently Reading: {0}'}"/>
+
+        <Label Text="{Binding AverageRating,
+                  StringFormat='Average Rating: {0:F1}/5'}"/>
+
+      </VerticalStackLayout>
+        <Grid
+    ColumnDefinitions="*,*,*,*"
+    Grid.Row="1">
+            <Button
+        Text="Want to read"
+        Grid.Column="0"
+        FontSize="20"
+        Margin="10"
+        Clicked="WantToReadClicked"/>
+            <Button
+        Text="Search"
+        Grid.Column="1"
+        FontSize="20"
+        Margin="10"
+        Clicked="SearchClicked"/>
+            <Button
+        Text="Library"
+        Grid.Column="2"
+        FontSize="20"
+        Margin="10"
+        Clicked="LibraryClicked"/>
+            <Button
+        Text="Challenge"
+        Grid.Column="3"
+        FontSize="20"
+        Margin="10"
+        Clicked="ChallengeClicked"/>
+
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,6 +1,93 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage x:Class="ReadingTracker.Views.SearchPage"
              xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             Title="Search Page">
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto"
+          Padding="30, 0" 
+RowSpacing="25">
+
+        <!-- Header -->
+        <Label Grid.Row="0"
+           Text="Search Books"/>
+
+        <!-- Search controls -->
+        <Grid Grid.Row="1"
+          ColumnDefinitions="*,Auto">
+
+            <SearchBar x:Name="BookSearchBar"
+                   Grid.Column="0"/>
+
+            <Button Grid.Column="1"
+                Text="Search"
+                Clicked="SearchingClicked"
+                x:Name="SearchButton"/>
+            <ActivityIndicator x:Name="LoadingIndicator"
+                   IsRunning="False"
+                   IsVisible="False"
+                   HeightRequest="30"/>
+        </Grid>
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding SearchResults}"
+            SelectionMode="Single"
+            SelectionChanged="BookSelected">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Grid ColumnDefinitions="80,*"
+                  Padding="10"
+                  ColumnSpacing="10">
+
+                        <Image Grid.Column="0"
+                       Source="{Binding CoverImage}"
+                       HeightRequest="110"
+                       Aspect="AspectFit"/>
+
+                        <VerticalStackLayout Grid.Column="1">
+
+                            <Label Text="{Binding Title}"
+                           FontAttributes="Bold"/>
+
+                            <Label Text="{Binding Author}"/>
+
+                            <Label Text="{Binding Year,
+                                  TargetNullValue='Unknown Year'}"/>
+
+                        </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Grid
+            ColumnDefinitions="*,*,*,*"
+            Grid.Row="3">
+            <Button
+                Text="Want to read"
+                Grid.Column="0"
+                FontSize="20"
+                Margin="10"
+                Clicked="WantToReadClicked"/>
+            <Button
+                Text="Search"
+                Grid.Column="1"
+                FontSize="20"
+                Margin="10"
+                Clicked="SearchClicked"/>
+            <Button
+                Text="Library"
+                Grid.Column="2"
+                FontSize="20"
+                Margin="10"
+                Clicked="LibraryClicked"/>
+            <Button
+                Text="Challenge"
+                Grid.Column="3"
+                FontSize="20"
+                Margin="10"
+                Clicked="ChallengeClicked"/>
+
+        </Grid>
+    </Grid>
 </ContentPage>

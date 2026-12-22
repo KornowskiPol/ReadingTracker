@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+    <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ReadingTracker.Views.BookDetailsPage"
+             Title="BookDetailsPage">
+    <ScrollView>
+        <VerticalStackLayout
+        Padding="20"
+        Spacing="15">
+
+            <Image
+            Source="{Binding CoverImage}"
+            HeightRequest="200"
+            Aspect="AspectFit"/>
+            <Button Text="Change Book Cover"
+        Clicked="ChangeCoverClicked"/>
+
+            <Button Text="Restore Original Cover"
+        Clicked="RestoreCoverClicked"/>
+            <Label
+            Text="{Binding Title}"
+            FontSize="30"
+            HorizontalOptions="Center"/>
+
+            <Label
+            Text="{Binding Author}"
+            FontSize="20"
+            HorizontalOptions="Center"/>
+
+            <Label Text="Reading Status"/>
+
+            <Picker SelectedItem="{Binding Status, Mode=TwoWay}">
+                <Picker.Items>
+                    <x:String>Want to Read</x:String>
+                    <x:String>Currently Reading</x:String>
+                    <x:String>Completed</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Current Page"/>
+
+            <Entry
+                Keyboard="Numeric"
+                Text="{Binding CurrentPage, Mode=TwoWay}"
+                x:Name="CurrentPageEntry"/>
+
+            <Label Text="Total Pages"/>
+
+            <Entry
+                Keyboard="Numeric"
+                Text="{Binding TotalPages, Mode=TwoWay}"
+                x:Name="TotalPagesEntry"/>
+
+            <Label Text="Rating"/>
+
+            <Picker SelectedIndex="{Binding Rating, Mode=TwoWay}">
+                <Picker.Items>
+                    <x:String>Not rated</x:String>
+                    <x:String>★</x:String>
+                    <x:String>★★</x:String>
+                    <x:String>★★★</x:String>
+                    <x:String>★★★★</x:String>
+                    <x:String>★★★★★</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <Label Text="Review"/>
+
+            <Editor
+    Text="{Binding Review, Mode=TwoWay}"
+    Placeholder="Write your review..."
+    HeightRequest="100"/>
+            <Button Text="Save Changes"
+                    Clicked="SaveClicked"/>
+            <Button Text="Delete Book"
+        BackgroundColor="DarkRed"
+        TextColor="White"
+        Clicked="DeleteClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -2,99 +2,165 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="ReadingTracker.MainPage">
-    <Grid
-    RowDefinitions="*,auto">
-        <ScrollView
-            Grid.Row="0">
-            <VerticalStackLayout
-                Padding="30,0"
-                Spacing="25">
-                <Grid
-                    RowDefinitions="Auto"
-                    ColumnDefinitions="20*,*">
-                    <Label
-                    Padding="10"
-                    Text="User Library"
-                    FontSize="50"
-                    FontFamily="AgravePro"
-                    HorizontalOptions="Center"
-                    Grid.Column="0"/>
-                    <Button
-                        Padding="10"
-                        ImageSource="settings.png"
-                        HeightRequest="5"
-                        FontFamily="AgravePro"
-                        Grid.Column="1"/>
-                </Grid>
-                <Grid
-                    RowDefinitions="Auto,Auto,Auto,Auto,Auto"
-                    ColumnDefinitions="*,4*,4*,4*"
-                    BackgroundColor="LightGray">
-                    <Image
-                        Margin="10"
-                        Grid.Row="0"
-                        Grid.RowSpan="2"
-                        Grid.Column="0"
-                        Aspect="AspectFit"
-                        Source="dotnet_bot.png"/>
-                    <Label
-                        Margin="10"
-                        Grid.Row="0"
-                        Grid.Column="1"
-                        Text="Title"
-                        FontSize="20"/>
-                    <Label
-                        Margin="10"
-                        Grid.Row="0"
-                        Grid.Column="2"
-                        Text="Author"
-                        FontSize="20"/>
-                    <Label
+    <Grid 
+        RowDefinitions="Auto,Auto,*,Auto"
+        Padding="30, 0" 
+        RowSpacing="25">
+        <Grid
+            Grid.Row="0"    
+            RowDefinitions="Auto"
+            ColumnDefinitions="20*,*">
+            <Label
+                Padding="10"
+                Text="User Library"
+                FontSize="50"
+                FontFamily="AgravePro"
+                HorizontalOptions="Center"
+                Grid.Column="0"/>
+            <Button
+                Padding="10"
+                ImageSource="settings.png"
+                HeightRequest="5"
+                FontFamily="AgravePro"
+                Grid.Column="1"
+                Clicked="SettingsClicked"/>
+        </Grid>
+        <VerticalStackLayout Grid.Row="1"
+                     Spacing="5"
+                     Padding="10">
+
+            <SearchBar x:Name="LibrarySearchBar"
+               Placeholder="Search your library"
+               TextChanged="FilterChanged"/>
+
+            <Grid ColumnDefinitions="*,*"
+          ColumnSpacing="10">
+
+                <Picker x:Name="StatusPicker"
+                Grid.Column="0"
+                SelectedIndex="0"
+                SelectedIndexChanged="FilterChanged">
+
+                    <Picker.Items>
+                        <x:String>All</x:String>
+                        <x:String>Want to Read</x:String>
+                        <x:String>Currently Reading</x:String>
+                        <x:String>Completed</x:String>
+                    </Picker.Items>
+
+                </Picker>
+
+                <Picker x:Name="SortPicker"
+                Grid.Column="1"
+                SelectedIndex="0"
+                SelectedIndexChanged="FilterChanged">
+
+                    <Picker.Items>
+                        <x:String>Default</x:String>
+                        <x:String>Title</x:String>
+                        <x:String>Rating</x:String>
+                        <x:String>Year</x:String>
+                    </Picker.Items>
+
+                </Picker>
+
+            </Grid>
+
+        </VerticalStackLayout>
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Books}"
+            SelectionMode="Single"
+            SelectionChanged="BookSelected">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout
+                    Orientation="Vertical"
+                    ItemSpacing="15"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid
+                        Margin="15"
+                        RowDefinitions="Auto,Auto"
+                        ColumnDefinitions="*,4*,4*,4*"
+                        BackgroundColor="MediumPurple">
+
+                        <Image
+                            Margin="10"
+                            Grid.Row="0"
+                            Grid.RowSpan="2"
+                            Grid.Column="0"
+                            Aspect="AspectFit"
+                            Source="{Binding CoverImage}"/>
+
+                        <Label
+                            Margin="10"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Text="{Binding Title}"
+                            FontSize="20"/>
+
+                        <Label
+                            Margin="10"
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            Text="{Binding Author}"
+                            FontSize="20"/>
+
+                        <Label
                         Margin="10"
                         Grid.Row="0"
                         Grid.Column="3"
-                        Text="Year"
+                        Text="{Binding Year}"
                         FontSize="20"/>
-                    <Label
+
+                        <Label
                         Margin="10"
                         Grid.Row="1"
                         Grid.Column="1"
                         Grid.ColumnSpan="2"
-                        Text="Stars"
+                        Text="{Binding Rating}"
                         FontSize="20"/>
-                    <Label
+
+                        <Label
                         Margin="10"
                         Grid.Row="1"
                         Grid.Column="3"
-                        Text="Year of Completion"
+                        Text="{Binding CompletionDate,
+                               StringFormat='{0:yyyy}'}"
                         FontSize="20"/>
-                </Grid>
-
-            </VerticalStackLayout>
-        </ScrollView>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
         <Grid
             ColumnDefinitions="*,*,*,*"
-            Grid.Row="1">
+            Grid.Row="3">
             <Button
-            Text="Want to read"
-             Grid.Column="0"
-             FontSize="20"
-                Margin="10"/>
+                Text="Want to read"
+                Grid.Column="0"
+                FontSize="20"
+                Margin="10"
+                Clicked="WantToReadClicked"/>
             <Button
-             Text="Reviews"
-             Grid.Column="1"
-             FontSize="20"
-                Margin="10"/>
+                Text="Search"
+                Grid.Column="1"
+                FontSize="20"
+                Margin="10"
+                Clicked="SearchClicked"/>
             <Button
-             Text="Search"
-             Grid.Column="2"
-             FontSize="20"
-                Margin="10"/>
+                Text="Library"
+                Grid.Column="2"
+                FontSize="20"
+                Margin="10"
+                Clicked="LibraryClicked"/>
             <Button
-             Text="Profile"
-             Grid.Column="4"
-             FontSize="20"
-                Margin="10"/>
+                Text="Challenge"
+                Grid.Column="3"
+                FontSize="20"
+                Margin="10"
+                Clicked="ChallengeClicked"/>
         </Grid>
     </Grid>
 </ContentPage>
